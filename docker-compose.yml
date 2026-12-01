@@ -1,0 +1,18 @@
+# Local services: Postgres with pgvector, Redis (for queue mode), ClamAV (optional virus scanning).
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: sip
+    ports: ['5432:5432']
+    volumes: ['pgdata:/var/lib/postgresql/data']
+  redis:
+    image: redis:7-alpine
+    ports: ['6379:6379']
+  clamav:
+    image: clamav/clamav:stable
+    ports: ['3310:3310']
+    profiles: ['scan']
+volumes:
+  pgdata:

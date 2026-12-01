@@ -1,0 +1,22 @@
+{
+  "name": "startup-investor-platform",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Startup–investor matching platform (Phase 1 MVP). See docs/PRD_BM.md and docs/ARD.md.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @sip/domain && npm run build -w @sip/api && npm run build -w @sip/web",
+    "test": "npm run build -w @sip/domain && npm test -w @sip/domain && npm test -w @sip/api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "db:migrate": "npm run db:migrate -w @sip/api",
+    "db:seed": "npm run db:seed -w @sip/api",
+    "dev:api": "npm run dev -w @sip/api",
+    "dev:web": "npm run dev -w @sip/web"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
